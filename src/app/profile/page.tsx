@@ -27,7 +27,7 @@ const ProfilePage = () => {
         const trimmed = (name ?? user?.name ?? '').trim();
 
         if (!trimmed) {
-            setMessage({ type: 'error', text: 'নাম খালি রাখা যাবে না।' });
+            setMessage({ type: 'error', text: 'Name cannot be empty.' });
             return;
         }
 
@@ -40,7 +40,7 @@ const ProfilePage = () => {
             setSaving(false);
             setMessage({
                 type: 'error',
-                text: error.message || 'আপডেট করা যায়নি, আবার চেষ্টা করুন।',
+                text: error.message || 'Could not update, please try again.',
             });
             return;
         }
@@ -69,9 +69,9 @@ const ProfilePage = () => {
     if (!user) {
         return (
             <div className="mx-auto max-w-3xl px-4 py-10 text-center">
-                <h2 className="text-xl font-bold">আমার প্রোফাইল</h2>
+                <h2 className="text-xl font-bold">My Profile</h2>
                 <p className="mt-2 text-gray-500">
-                    প্রোফাইল দেখতে প্রথমে সাইন ইন করুন।
+                    Please sign in first to view your profile.
                 </p>
             </div>
         );
@@ -84,10 +84,10 @@ const ProfilePage = () => {
                     {/* Page heading */}
                     <div>
                         <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
-                            আমার প্রোফাইল
+                            My Profile
                         </h1>
                         <p className="mt-1 text-sm text-gray-500">
-                            আপনার অ্যাকাউন্টের তথ্য এখানে দেখুন।
+                            View your account information here.
                         </p>
                     </div>
 
@@ -110,7 +110,7 @@ const ProfilePage = () => {
 
                             <div className="min-w-0">
                                 <h2 className="truncate text-lg font-semibold text-gray-800">
-                                    {user.name || 'নাম পাওয়া যায়নি'}
+                                    {user.name || 'Name not available'}
                                 </h2>
                                 <p className="truncate text-sm text-gray-500">
                                     {user.email}
@@ -136,14 +136,14 @@ const ProfilePage = () => {
                                 <path d="M9 14 4 9l5-5" />
                                 <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
                             </svg>
-                            সাইন আউট
+                            Sign Out
                         </button>
                     </section>
 
                     {/* Info / update form card */}
                     <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
                         <h3 className="mb-5 text-base font-semibold text-gray-800">
-                            তথ্য
+                            Information
                         </h3>
 
                         <form onSubmit={handleUpdate} className="space-y-4 sm:px-4">
@@ -152,14 +152,14 @@ const ProfilePage = () => {
                                     htmlFor="name"
                                     className="mb-1.5 block text-sm font-medium text-gray-700"
                                 >
-                                    নাম
+                                    Name
                                 </label>
                                 <input
                                     id="name"
                                     type="text"
                                     value={name ?? user.name ?? ''}
                                     onChange={(e) => setName(e.target.value)}
-                                    placeholder="আপনার নাম লিখুন"
+                                    placeholder="Enter your name"
                                     className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm outline-none transition focus:border-[#05893E] focus:bg-white focus:ring-2 focus:ring-[#05893E]/20"
                                 />
                             </div>
@@ -184,7 +184,7 @@ const ProfilePage = () => {
                                 {saving && (
                                     <span className="loading loading-spinner loading-xs"></span>
                                 )}
-                                {saving ? 'আপডেট হচ্ছে...' : 'আপডেট'}
+                                {saving ? 'Updating...' : 'Update'}
                             </button>
                         </form>
                     </section>

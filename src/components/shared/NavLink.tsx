@@ -6,10 +6,10 @@ import { usePathname } from 'next/navigation';
 interface NavLinkProps {
     slug: string;
     icon: string;
-    nameBn: string;
+    name: string;
 }
 
-const NavLink = ({ slug, icon, nameBn }: NavLinkProps) => {
+const NavLink = ({ slug, icon, name }: NavLinkProps) => {
     const pathname = usePathname();
     const active = pathname === `/category/${slug}`;
 
@@ -24,7 +24,7 @@ const NavLink = ({ slug, icon, nameBn }: NavLinkProps) => {
             }`}
         >
             <span>{icon}</span>
-            <span>{nameBn}</span>
+            <span>{name}</span>
         </Link>
     );
 };

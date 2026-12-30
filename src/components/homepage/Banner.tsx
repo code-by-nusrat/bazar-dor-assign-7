@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const Banner = () => {
-    const date = new Date().toLocaleString('bn-BD', {
+    const date = new Date().toLocaleString('en-US', {
         dateStyle: 'full',
     });
 
@@ -17,13 +17,14 @@ const Banner = () => {
 
                         {/* Image */}
                         <div className="w-full lg:w-auto flex justify-center shrink-0">
-                            <Image
-                                src={bannerPic}
-                                alt="banner"
-                                width={315}
-                                height={263}
-                                className="w-52 sm:w-64 lg:w-78.75 h-auto"
-                            />
+                           <Image
+    src={bannerPic}
+    alt="Bazar market price banner"
+    width={315}
+    height={263}
+    loading="eager"
+    className="w-52 sm:w-64 lg:w-78.75 h-auto"
+/>
                         </div>
 
                         {/* Content */}
@@ -33,20 +34,17 @@ const Banner = () => {
                             </button>
 
                             <h1 className="mt-4 text-2xl sm:text-3xl lg:text-[2.4rem] leading-tight font-bold">
-                                আজকের বাজারের দাম এক নজরে
+                                Today&apos;s Market Prices at a Glance
                             </h1>
 
                             <p className="py-4 sm:py-5 lg:py-6 text-sm sm:text-base text-gray-600 font-medium leading-7">
-                                চাল, ডাল, তেল, সবজি, মাছ, মাংস, ডিম ও মসলার দাম —
-                                বাজারভিত্তিক বিস্তারিত, গড়, সর্বনিম্ন-সর্বাধিক এবং
-                                দামের পরিবর্তন এক জায়গায়।
+                                Prices of rice, pulses, oil, vegetables, fish, meat, eggs, and spices —
+                                market-wise details, averages, lows and highs, and
+                                price changes all in one place.
                             </p>
 
-                            {/* <button  className="btn bg-[#05893E] text-white border-none hover:bg-[#047a36]">
-                                সব পণ্য দেখুন
-                            </button> */}
-                            <a href="#সব-পণ্য"> <button className="btn bg-[#05893E] text-white border-none hover:bg-[#047a36]">
-                                সব পণ্য দেখুন
+                            <a href="#all-products"> <button className="btn bg-[#05893E] text-white border-none hover:bg-[#047a36]">
+                                View All Products
                             </button>
                             </a>
                         </div>

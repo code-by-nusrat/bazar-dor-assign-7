@@ -9,16 +9,16 @@ const NotFound = () => {
                 </div>
 
                 <p className="mt-6 text-6xl font-extrabold tracking-tight text-[#05893E] sm:text-7xl">
-                    ৪০৪
+                    404
                 </p>
 
                 <h1 className="mt-3 text-xl font-bold text-gray-900 sm:text-2xl">
-                    পেজটি খুঁজে পাওয়া যায়নি
+                    Page Not Found
                 </h1>
 
                 <p className="mt-2 text-sm text-gray-500 sm:text-base">
-                    আপনি যে পণ্য বা পেজটি খুঁজছেন সেটি হয়তো সরানো হয়েছে, নাম বদলেছে, অথবা
-                    লিংকটি ভুল।
+                    The product or page you are looking for may have been moved, renamed, or
+                    the link may be incorrect.
                 </p>
 
                 <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -26,7 +26,7 @@ const NotFound = () => {
                         href="/"
                         className="inline-flex items-center justify-center rounded-lg bg-[#05893E] px-5 py-2.5 text-sm font-medium text-white shadow-md transition hover:bg-[#047535]"
                     >
-                        হোম পেজে ফিরে যান
+                        Back to Home
                     </Link>
 
                 

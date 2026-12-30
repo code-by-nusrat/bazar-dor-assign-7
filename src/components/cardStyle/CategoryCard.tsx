@@ -1,6 +1,7 @@
 
 
 import React from 'react';
+import { productNameEn, unitEn } from '@/lib/format';
 
 interface CategoryCardProps {
     product: {
@@ -16,11 +17,11 @@ interface CategoryCardProps {
 }
 
 const CategoryCard = ({ product }: CategoryCardProps) => {
-    const price = product.today.toLocaleString('bn-BD');
+    const price = product.today.toLocaleString('en-US');
 
     const pct = Math.abs(Number(product.change.pct));
 
-    const formattedPct = pct.toLocaleString('bn-BD', {
+    const formattedPct = pct.toLocaleString('en-US', {
         minimumFractionDigits: 1,
         maximumFractionDigits: 1,
     });
@@ -51,17 +52,17 @@ const CategoryCard = ({ product }: CategoryCardProps) => {
 
                 <div>
                     <h4 className="font-bold text-[1rem]">
-                        {product.nameBn}
+                        {productNameEn(product)}
                     </h4>
 
                     <p className="font-medium text-[14px] text-gray-600">
-                        প্রতি {product.unit}
+                        Per {unitEn(product.unit)}
                     </p>
                 </div>
             </div>
 
             <p className="text-[14px] font-medium mt-3">
-                আজকের দাম
+                Today&apos;s Price
             </p>
 
             <div className="flex justify-between items-center gap-2">
@@ -69,7 +70,7 @@ const CategoryCard = ({ product }: CategoryCardProps) => {
                     <span className="text-[1.4rem] font-bold">
                         {price}
                     </span>{' '}
-                    টাকা
+                    BDT
                 </h3>
 
                 <span

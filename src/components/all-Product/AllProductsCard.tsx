@@ -4,6 +4,7 @@
 
 import Link from 'next/link';
 import React from 'react';
+import { productNameEn, unitEn } from '@/lib/format';
 
 type Product = {
     slug: string;
@@ -26,15 +27,15 @@ const AllProductCard = ({
 }: AllProductCardProps) => {
     return (
         <section
-            id="সব-পণ্য"
+            id="all-products"
             className="mx-auto w-full max-w-7xl scroll-mt-6 px-3 sm:px-5 lg:px-8"
         >
             <h1 className="mt-12 mb-3 text-xl font-bold">
-                সব পণ্য
+                All Products
             </h1>
 
             <p className="mb-4 font-medium text-gray-600">
-                মোট {productsData.length}টি পণ্য দেখানো হচ্ছে
+                Showing {productsData.length} products
             </p>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -52,18 +53,18 @@ const AllProductCard = ({
 
                             <div className="min-w-0">
                                 <h3 className="truncate font-semibold text-base">
-                                    {product.nameBn}
+                                    {productNameEn(product)}
                                 </h3>
 
                                 <p className="text-sm font-medium text-gray-600">
-                                    প্রতি {product.unit}
+                                    Per {unitEn(product.unit)}
                                 </p>
                             </div>
                         </div>
 
                         {/* Today's price */}
                         <p className="mt-3 font-medium">
-                            আজকের দাম
+                            Today&apos;s Price
                         </p>
 
                         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
@@ -71,7 +72,7 @@ const AllProductCard = ({
                                 <span className="mr-2 text-2xl font-bold">
                                     {product.today}
                                 </span>
-                                টাকা
+                                BDT
                             </p>
 
                             {/* Price change */}

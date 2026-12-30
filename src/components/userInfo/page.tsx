@@ -42,8 +42,8 @@
 //                         <option className="font-semibold text-sm sm:text-base">{user.name}</option>
 //                         <option className='text-gray-500'>{user.email}</option>
 //                         </div>
-//                         <option className=''>👤 আমার প্রোফাইল</option>
-//                         <option className='text-red-500'>↩ সাইন আউট</option>
+//                         <option className=''>👤 My Profile</option>
+//                         <option className='text-red-500'>↩ Sign Out</option>
 //                     </select> */}
 //                     <div className="relative">
 //                         {/* Dropdown Toggle */}
@@ -88,7 +88,7 @@
 //                                     }}
 //                                     className="w-full text-left px-3 py-2 mt-1 rounded-lg hover:bg-gray-100 text-sm"
 //                                 >
-//                                     👤 আমার প্রোফাইল
+//                                     👤 My Profile
 //                                 </button>
 
 //                                 {/* Sign Out */}
@@ -100,7 +100,7 @@
 //                                     // }}
 //                                     className="w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 text-red-500 text-sm"
 //                                 >
-//                                     ↩ সাইন আউট
+//                                     ↩ Sign Out
 //                                 </button>
 //                             </div>
 //                         )}
@@ -111,7 +111,7 @@
 //                 <div className="flex gap-2 sm:gap-3 shrink-0">
 //                     <Link href="/sign-in">
 //                         <button className="btn btn-sm sm:btn-md">
-//                             সাইন ইন
+//                             Sign In
 //                         </button>
 //                     </Link>
 
@@ -119,7 +119,7 @@
 //                         href="/sign-up"
 //                         className="btn btn-sm sm:btn-md text-white bg-[#05893E] hover:bg-[#047a36]"
 //                     >
-//                         সাইন আপ
+//                         Sign Up
 //                     </Link>
 //                 </div>
 //             )}
@@ -220,7 +220,7 @@
 //                                     onClick={() => setIsOpen(false)}
 //                                     className="mt-1 block rounded-lg px-3 py-2 text-sm hover:bg-gray-100"
 //                                 >
-//                                     👤 আমার প্রোফাইল
+//                                     👤 My Profile
 //                                 </Link>
 
 //                                 {/* Sign Out */}
@@ -229,7 +229,7 @@
 //                                     onClick={handleSignOut}
 //                                     className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-500 hover:bg-red-50"
 //                                 >
-//                                     ↩ সাইন আউট
+//                                     ↩ Sign Out
 //                                 </button></Link>
 //                             </div>
 //                         )}
@@ -241,14 +241,14 @@
 //                         href="/sign-in"
 //                         className="btn btn-sm sm:btn-md"
 //                     >
-//                         সাইন ইন
+//                         Sign In
 //                     </Link>
 
 //                     <Link
 //                         href="/sign-up"
 //                         className="btn btn-sm bg-[#05893E] text-white hover:bg-[#047a36] sm:btn-md"
 //                     >
-//                         সাইন আপ
+//                         Sign Up
 //                     </Link>
 //                 </div>
 //             )}
@@ -278,12 +278,12 @@ const UserInfoPage = () => {
         const { error } = await authClient.signOut();
 
         if (error) {
-            toast.error('সাইন আউট করা যায়নি, আবার চেষ্টা করুন');
+            toast.error('Could not sign out, please try again');
             return;
         }
 
         setIsOpen(false);
-        toast.success('সফলভাবে সাইন আউট হয়েছে');
+        toast.success('Signed out successfully');
         router.push('/sign-in');
         router.refresh();
     };
@@ -355,7 +355,7 @@ const UserInfoPage = () => {
                                     onClick={() => setIsOpen(false)}
                                     className="mt-1 block rounded-lg px-3 py-2 text-sm hover:bg-gray-100"
                                 >
-                                    👤 আমার প্রোফাইল
+                                    👤 My Profile
                                 </Link>
 
                                 {/* Sign Out */}
@@ -364,7 +364,7 @@ const UserInfoPage = () => {
                                     onClick={handleSignOut}
                                     className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-500 hover:bg-red-50"
                                 >
-                                    ↩ সাইন আউট
+                                    ↩ Sign Out
                                 </button>
                             </div>
                         )}
@@ -373,14 +373,14 @@ const UserInfoPage = () => {
             ) : (
                 <div className="flex shrink-0 gap-2 sm:gap-3">
                     <Link href="/sign-in" className="btn btn-sm sm:btn-md">
-                        সাইন ইন
+                        Sign In
                     </Link>
 
                     <Link
                         href="/sign-up"
                         className="btn btn-sm bg-[#05893E] text-white hover:bg-[#047a36] sm:btn-md"
                     >
-                        সাইন আপ
+                        Sign Up
                     </Link>
                 </div>
             )}

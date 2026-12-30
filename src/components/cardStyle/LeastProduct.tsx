@@ -1,6 +1,7 @@
 
 import Link from 'next/link';
 import React from 'react';
+import { productNameEn, unitEn } from '@/lib/format';
 
 interface LeastProductType {
     image: React.ReactNode;
@@ -19,7 +20,7 @@ interface LeastProductProps {
 }
 
 const LeastProduct = ({ leastProduct }: LeastProductProps) => {
-    const { image, slug, nameBn, unit, today, change } = leastProduct;
+    const { image, slug, unit, today, change } = leastProduct;
 
     const changeColor =
         change.dir === 'up'
@@ -48,18 +49,18 @@ const LeastProduct = ({ leastProduct }: LeastProductProps) => {
 
                 <div>
                     <h3 className="font-semibold text-base">
-                        {nameBn}
+                        {productNameEn(leastProduct)}
                     </h3>
 
                     <p className="text-sm font-medium text-gray-600">
-                        প্রতি {unit}
+                        Per {unitEn(unit)}
                     </p>
                 </div>
             </div>
 
             {/* Today's price */}
             <p className="mt-3 font-medium">
-                আজকের দাম
+                Today&apos;s Price
             </p>
 
             <div className="flex items-center justify-between gap-2">
@@ -67,7 +68,7 @@ const LeastProduct = ({ leastProduct }: LeastProductProps) => {
                     <span className="mr-2 text-2xl font-bold">
                         {today}
                     </span>
-                    টাকা
+                    BDT
                 </p>
 
                 {/* Price change */}

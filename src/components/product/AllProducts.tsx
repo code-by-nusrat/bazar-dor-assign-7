@@ -36,7 +36,7 @@
 //         <div className='w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 '>
 //             {/*price increase  */}
 //             <div>
-//                 <h1 className='text-[1.2rem] font-bold mb-5'><span className='text-red-600 mr-2'>▲</span> আজ দাম বেড়েছে</h1>
+//                 <h1 className='text-[1.2rem] font-bold mb-5'><span className='text-red-600 mr-2'>▲</span> Price Increased Today</h1>
 //                 <div className='grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 rounded-2xl gap-3'>
 //                     {
 //                         sortHighPrice.map((topProduct: Product, index: number): React.JSX.Element => (
@@ -52,7 +52,7 @@
 
 //             {/* price decreas */}
 //             <div>
-//                 <h1 className='text-[1.2rem] font-bold mt-12 mb-5'><span className='text-green-600'>▼</span>আজ দাম কমেছে</h1>
+//                 <h1 className='text-[1.2rem] font-bold mt-12 mb-5'><span className='text-green-600'>▼</span>Price Decreased Today</h1>
 //                 <div className='grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 rounded-2xl '>
 //                     {
 //                         sortLeastPrice.map((leastProduct: Product, index: number): React.JSX.Element => (
@@ -67,8 +67,8 @@
 
 //             {/* all product */}
 //             {/* <div>
-//                 <h1 className='text-[1.2rem] font-bold mt-12 mb-3'>সব পণ্য</h1>
-//                 <p className='mb-3 font-medium text-gray-600'>মোট ৩৩টি পণ্য দেখানো হচ্ছে</p>
+//                 <h1 className='text-[1.2rem] font-bold mt-12 mb-3'>All Products</h1>
+//                 <p className='mb-3 font-medium text-gray-600'>Showing 33 products</p>
 //                 <div className='grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 rounded-2xl '>
 //                     {
 //                        productsData.map((product: Product, index: number): React.JSX.Element => (
@@ -129,7 +129,7 @@ const AllProducts = async (): Promise<React.JSX.Element> => {
             {/* price increase */}
             <div>
                 <h1 className='text-[1.2rem] font-bold mb-5'>
-                    <span className='text-red-600 mr-2'>▲</span> আজ দাম বেড়েছে
+                    <span className='text-red-600 mr-2'>▲</span> Price Increased Today
                 </h1>
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 rounded-2xl gap-3'>
                     {sortHighPrice.map((topProduct: Product) => (
@@ -143,7 +143,7 @@ const AllProducts = async (): Promise<React.JSX.Element> => {
             {/* price decrease */}
             <div>
                 <h1 className='text-[1.2rem] font-bold mt-12 mb-5'>
-                    <span className='text-green-600'>▼</span> আজ দাম কমেছে
+                    <span className='text-green-600'>▼</span> Price Decreased Today
                 </h1>
                 <div className='grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 rounded-2xl '>
                     {sortLeastPrice.map((leastProduct: Product) => (

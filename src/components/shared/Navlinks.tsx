@@ -1,6 +1,7 @@
 
 
 import { getApi } from '@/lib/api';
+import { categoryEn } from '@/lib/format';
 
 import React from 'react';
 import MarqueeLink from './MarqueeLink';
@@ -34,7 +35,7 @@ const Navlinks = async () => {
                                 key={n.slug}
                                 slug={n.slug}
                                 icon={n.icon}
-                                nameBn={n.nameBn}
+                                name={categoryEn(n.slug || n.nameBn)}
                             />
                         ))}
                     </div>

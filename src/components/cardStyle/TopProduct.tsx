@@ -1,6 +1,7 @@
 
 import Link from 'next/link';
 import React from 'react';
+import { productNameEn, unitEn } from '@/lib/format';
 
 interface TopProductType {
     slug: string;
@@ -19,7 +20,7 @@ interface TopProductProps {
 }
 
 const TopProduct = ({ topProduct }: TopProductProps) => {
-    const { slug, image, nameBn, unit, today, change } = topProduct;
+    const { slug, image, unit, today, change } = topProduct;
 
     const changeColor =
         change.dir === 'up'
@@ -48,18 +49,18 @@ const TopProduct = ({ topProduct }: TopProductProps) => {
 
                 <div className="min-w-0 flex-1">
                     <h3 className="truncate text-base font-semibold sm:text-lg">
-                        {nameBn}
+                        {productNameEn(topProduct)}
                     </h3>
 
                     <p className="mt-1 text-sm font-medium text-gray-500">
-                        প্রতি {unit}
+                        Per {unitEn(unit)}
                     </p>
                 </div>
             </div>
 
             {/* Today's price */}
             <p className="mt-4 text-sm font-medium text-gray-600">
-                আজকের দাম
+                Today&apos;s Price
             </p>
 
             <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
@@ -67,7 +68,7 @@ const TopProduct = ({ topProduct }: TopProductProps) => {
                     <span className="mr-1 text-xl font-bold sm:text-2xl">
                         {today}
                     </span>
-                    টাকা
+                    BDT
                 </p>
 
                 {/* Price change */}

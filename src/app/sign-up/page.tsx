@@ -92,11 +92,11 @@ const SignUpPage = () => {
     return (
         <div className="min-h-screen bg-base-200 px-4 py-10">
             <h1 className="mt-2 text-center text-2xl font-bold">
-                অ্যাকাউন্ট তৈরি করুন
+                Create Account
             </h1>
 
             <p className="mb-7 mt-2 text-center font-medium text-gray-500">
-                বিনা খরচে সাইন আপ করে সব বিস্তারিত দাম দেখুন।
+                Sign up for free to view all detailed prices.
             </p>
 
             <Form
@@ -121,7 +121,7 @@ const SignUpPage = () => {
                     //     return null;
                     // }}
                 >
-                    <Label>নাম</Label>
+                    <Label>Name</Label>
                     <Input className="w-full" required placeholder="Name" />
                     <FieldError />
                 </TextField>
@@ -140,7 +140,7 @@ const SignUpPage = () => {
                     //     return null;
                     // }}
                 >
-                    <Label>ইমেইল</Label>
+                    <Label>Email</Label>
                     <Input className="w-full" required placeholder="Email" />
                     <FieldError />
                 </TextField>
@@ -167,11 +167,11 @@ const SignUpPage = () => {
                         return null;
                     }}
                 >
-                    <Label>পাসওয়ার্ড</Label>
+                    <Label>Password</Label>
                     <Input
                         className="w-full"
                         required
-                        placeholder="কমপক্ষে ৮ অক্ষর"
+                        placeholder="At least 8 characters"
                     />
                     <Description>
                         At least 8 characters, 1 uppercase letter, and 1 number.
@@ -197,11 +197,11 @@ const SignUpPage = () => {
                         return null;
                     }}
                 >
-                    <Label>পাসওয়ার্ড নিশ্চিত করুন</Label>
+                    <Label>Confirm Password</Label>
                     <Input
                         className="w-full"
                         required
-                        placeholder="আবার লিখুন"
+                        placeholder="Re-enter password"
                     />
                     <FieldError />
                 </TextField>
@@ -212,10 +212,10 @@ const SignUpPage = () => {
                     disabled={busy}
                     className="btn w-full bg-[#05893E] text-white hover:bg-[#047a36]"
                 >
-                    {isLoading ? 'অ্যাকাউন্ট তৈরি হচ্ছে...' : 'অ্যাকাউন্ট তৈরি করুন'}
+                    {isLoading ? 'Creating account...' : 'Create Account'}
                 </button>
 
-                <div className="divider">অথবা</div>
+                <div className="divider">Or</div>
 
                 {/* Social sign-up buttons */}
                 <div className="flex flex-col gap-3 sm:flex-row">
@@ -241,8 +241,8 @@ const SignUpPage = () => {
                             </g>
                         </svg>
                         {socialLoading === 'google'
-                            ? 'অপেক্ষা করুন...'
-                            : 'Google দিয়ে চালিয়ে যান'}
+                            ? 'Please wait...'
+                            : 'Continue with Google'}
                     </button>
 
                     <button
@@ -264,16 +264,16 @@ const SignUpPage = () => {
                             />
                         </svg>
                         {socialLoading === 'github'
-                            ? 'অপেক্ষা করুন...'
-                            : 'GitHub দিয়ে চালিয়ে যান'}
+                            ? 'Please wait...'
+                            : 'Continue with GitHub'}
                     </button>
                 </div>
 
                 {/* Sign-in link */}
                 <div className="flex items-center justify-center gap-2">
-                    <p>অ্যাকাউন্ট আছে?</p>
+                    <p>Already have an account?</p>
                     <Link href="/sign-in" className="font-medium text-[#05893E]">
-                        সাইন ইন করুন
+                        Sign In
                     </Link>
                 </div>
             </Form>
@@ -282,7 +282,7 @@ const SignUpPage = () => {
                 href="/"
                 className="mb-10 mt-5 block text-center font-medium text-gray-500"
             >
-                ← হোম পেজে ফিরে যান
+                ← Back to Home
             </Link>
         </div>
     );

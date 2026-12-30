@@ -1,5 +1,5 @@
 'use client'
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Description,
   FieldError,
@@ -11,40 +11,85 @@ import {
 import Link from 'next/link';
 import { authClient } from '@/lib/auth-client';
 import { toast } from 'react-toastify';
+
+type Provider = 'google' | 'github';
+
+// Only allow safe root-relative paths (e.g. "/" or "/alu") to prevent open redirects.
+const getCallbackUrl = (): string => {
+  if (typeof window === 'undefined') return '/';
+  const raw = new URLSearchParams(window.location.search).get('callbackUrl');
+  if (raw && raw.startsWith('/') && !raw.startsWith('//') && !raw.includes('\\')) {
+    return raw;
+  }
+  return '/';
+};
+
 const SignInPage = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [socialLoading, setSocialLoading] = useState<Provider | null>(null);
+  const busy = isLoading || socialLoading !== null;
+
+  // Surface OAuth callback errors redirected back to /sign-in?error=...
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const oauthError = params.get('error');
+    if (oauthError) {
+      const message =
+        params.get('error_description') ||
+        `Social sign-in failed (${oauthError.replace(/_/g, ' ')}).`;
+      toast.error(message, { toastId: `oauth-error-${oauthError}` });
+    }
+  }, []);
+
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const user = Object.fromEntries(formData.entries()) as { email: string, password: string }
-    console.log(user, 'sign-in')
-    //
-    const { data, error } = await authClient.signIn.email({
-      ...user,
-      callbackURL: '/'
-    })
-    if (data) {
-      toast.success('Sign-In sucessfully')
-    }
-    if (error) {
+
+    setIsLoading(true);
+    try {
+      const { data, error } = await authClient.signIn.email({
+        ...user,
+        callbackURL: getCallbackUrl(),
+      })
+      if (error) {
+        toast.error(error.message || 'Something went wrong')
+        return;
+      }
+      if (data) {
+        toast.success('Sign-In sucessfully')
+      }
+    } catch {
       toast.error('Something went wrong')
+    } finally {
+      setIsLoading(false);
     }
   };
-  const handleGoggleSignIn=async()=>{
-     const data = await authClient.signIn.social({
-    provider: "google",
-  });
-  }
-  const handleGithubSignIn=async()=>{
-     const data = await authClient.signIn.social({
-    provider: "github",
-  });
-  }
+
+  const handleSocialSignIn = async (provider: Provider) => {
+    setSocialLoading(provider);
+    try {
+      const { error } = await authClient.signIn.social({
+        provider,
+        callbackURL: getCallbackUrl(),
+        errorCallbackURL: '/sign-in',
+      });
+
+      if (error) {
+        toast.error(error.message || 'Social sign-in failed.');
+      }
+    } catch {
+      toast.error('Unable to continue. Please try again.');
+    } finally {
+      setSocialLoading(null);
+    }
+  };
 
   return (
     <div className='bg-base-200'>
 
-      <h1 className='text-[1.5rem] font-bold text-center mt-10'>সাইন ইন</h1>
-      <p className='font-medium text-gray-500 text-center mb-7'>বিস্তারিত দাম, বাজার তুলনা ও প্রোফাইল দেখতে অ্যাকাউন্টে ঢুকুন।</p>
+      <h1 className='text-[1.5rem] font-bold text-center mt-10'>Sign In</h1>
+      <p className='font-medium text-gray-500 text-center mb-7'>Sign in to your account to view detailed prices, market comparisons, and your profile.</p>
 
       <Form
         className="mx-auto flex w-full max-w-md flex-col items-stretch gap-4 rounded-2xl border border-gray-300 bg-[#F3FBF4] p-6"
@@ -65,7 +110,7 @@ const SignInPage = () => {
             return null;
           }}
         >
-          <Label>ইমেইল</Label>
+          <Label>Email</Label>
           <Input className='w-full' required placeholder="Email" />
           <FieldError />
         </TextField>
@@ -87,27 +132,27 @@ const SignInPage = () => {
             return null;
           }}
         >
-          <Label>পাসওয়ার্ড</Label>
-          <Input className='w-full' required placeholder="কমপক্ষে ৮ অক্ষর" />
+          <Label>Password</Label>
+          <Input className='w-full' required placeholder="At least 8 characters" />
           <Description>Must be at least 8 characters with 1 uppercase and 1 number</Description>
           <FieldError />
         </TextField>
 
-        <button type='submit' className="btn w-full bg-[#05893E] text-white">সাইন ইন</button>
+        <button type="submit" disabled={busy} className="btn w-full bg-[#05893E] text-white">{isLoading ? 'Signing in...' : 'Sign In'}</button>
 
         <div className="flex w-full flex-col">
-          <div className="divider">অথবা</div>
+          <div className="divider">Or</div>
         </div>
 
         {/* Goggle and Github btn */}
         <div className='flex items-center justify-between'>
           {/* Google */}
-          <button onClick={handleGoggleSignIn} className="btn bg-white text-black border-[#e5e5e5]">
+          <button type="button" onClick={() => handleSocialSignIn('google')} disabled={busy} className="btn bg-white text-black border-[#e5e5e5]">
             <svg aria-label="Google logo" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g><path d="m0 0H512V512H0" fill="#fff"></path><path fill="#34a853" d="M153 292c30 82 118 95 171 60h62v48A192 192 0 0190 341"></path><path fill="#4285f4" d="m386 400a140 175 0 0053-179H260v74h102q-7 37-38 57"></path><path fill="#fbbc02" d="m90 341a208 200 0 010-171l63 49q-12 37 0 73"></path><path fill="#ea4335" d="m153 219c22-69 116-109 179-50l55-54c-78-75-230-72-297 55"></path></g></svg>
-            Google দিয়ে চালিয়ে যান
+            {socialLoading === 'google' ? 'Please wait...' : 'Continue with Google'}
           </button>
 
-          <button onClick={handleGithubSignIn} className="btn  bg-white text-black">
+          <button type="button" onClick={() => handleSocialSignIn('github')} disabled={busy} className="btn bg-white text-black">
             <svg
               className="text-black"
               aria-label="GitHub logo"
@@ -122,19 +167,19 @@ const SignInPage = () => {
               />
             </svg>
 
-            GitHub দিয়ে চালিয়ে যান
+            {socialLoading === 'github' ? 'Please wait...' : 'Continue with GitHub'}
           </button>
           {/* Goggle and Github btn */}
         </div>
 
         {/* fotter */}
         <div className='flex items-center gap-2 justify-center'>
-          <p >অ্যাকাউন্ট নেই?</p>
-         <Link href={'/sign-up'}> <p className='text-[#05893E]'> সাইন আপ করুন</p></Link>
+          <p >Don&apos;t have an account?</p>
+         <Link href={'/sign-up'}> <p className='text-[#05893E]'> Sign Up</p></Link>
         </div>
         {/* fotter */}
       </Form>
-      <Link href={'/'}><p className='text-gray-500 font-medium text-center text-[1rem] mt-5 mb-20'>← হোম পেজে ফিরে যান</p></Link>
+      <Link href={'/'}><p className='text-gray-500 font-medium text-center text-[1rem] mt-5 mb-20'>← Back to Home</p></Link>
     </div>
   );
 };

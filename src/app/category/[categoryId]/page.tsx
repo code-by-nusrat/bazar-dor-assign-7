@@ -2,7 +2,8 @@
 import CategoryCard from '@/components/cardStyle/CategoryCard';
 import Link from 'next/link';
 import React from 'react';
-import { getApi } from '@/lib/api';   // ✅ add this
+import { getApi } from '@/lib/api';
+import { categoryEn, productNameEn } from '@/lib/format';
 interface Product {
     id: string;
     slug: string;
@@ -58,10 +59,11 @@ const [allProducts, categories] = await Promise.all([
 
 // Keep only the products of this category (chal, dal, tel...)
 const data = allProducts.filter((p) => p.category === categoryId);
-    const categoryNameBn =
-        categories.find((c) => c.slug === categoryId)?.nameBn ?? categoryId;
+    const categoryName = categoryEn(
+        categories.find((c) => c.slug === categoryId)?.slug ?? categoryId
+    );
 
-    // sorting: কম দাম / বেশি দাম / নাম অনুযায়ী
+    // sorting: low price / high price / by name
     const sortKey: SortKey =
         sort === 'price-low' || sort === 'price-high' || sort === 'name'
             ? sort
@@ -74,7 +76,7 @@ const data = allProducts.filter((p) => p.category === categoryId);
             case 'price-high':
                 return b.today - a.today;
             case 'name':
-                return a.nameBn.localeCompare(b.nameBn, 'bn');
+                return productNameEn(a).localeCompare(productNameEn(b), 'en');
             default:
                 return 0;
         }
@@ -82,7 +84,7 @@ const data = allProducts.filter((p) => p.category === categoryId);
 
     const firstDataImage = data[0]?.image;
     const dataLength = data.length;
-    const countBn = dataLength.toLocaleString('bn-BD');
+    const count = dataLength.toLocaleString('en-US');
 
     return (
         <main className="min-h-screen bg-base-200">
@@ -97,11 +99,11 @@ const data = allProducts.filter((p) => p.category === categoryId);
 
                             <div className="min-w-0">
                                 <h1 className="text-lg font-bold sm:text-xl md:text-2xl">
-                                    {categoryNameBn}
+                                    {categoryName}
                                 </h1>
 
                                 <p className="mt-1 text-xs text-gray-600 sm:text-sm">
-                                    {countBn}টি পণ্যের আজকের দাম ও পরিবর্তন
+                                    Today&apos;s prices and changes for {count} products
                                 </p>
                             </div>
                         </div>
@@ -114,7 +116,7 @@ const data = allProducts.filter((p) => p.category === categoryId);
                                 htmlFor="sort-products"
                                 className="shrink-0 text-sm text-gray-500"
                             >
-                                সাজান
+                                Sort by
                             </label>
 
                             <select
@@ -123,17 +125,17 @@ const data = allProducts.filter((p) => p.category === categoryId);
                                 defaultValue={sortKey}
                                 className="select select-bordered w-36 max-w-full sm:select-md sm:w-44"
                             >
-                                <option value="default">ডিফল্ট</option>
-                                <option value="price-low">কম দাম</option>
-                                <option value="price-high">বেশি দাম</option>
-                                <option value="name">নাম অনুযায়ী</option>
+                                <option value="default">Default</option>
+                                <option value="price-low">Low Price</option>
+                                <option value="price-high">High Price</option>
+                                <option value="name">By Name</option>
                             </select>
 
                             <button
                                 type="submit"
                                 className="rounded-lg bg-[#05893E] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#047535]"
                             >
-                                প্রয়োগ
+                                Apply
                             </button>
                         </form>
                     </section>
@@ -141,7 +143,7 @@ const data = allProducts.filter((p) => p.category === categoryId);
                     {/* Product count */}
                     <div className="py-4">
                         <p className="text-sm font-medium text-gray-600 sm:text-base">
-                            মোট {countBn}টি পণ্য দেখানো হচ্ছে
+                            Showing {count} products
                         </p>
                     </div>
 
@@ -155,7 +157,7 @@ const data = allProducts.filter((p) => p.category === categoryId);
                     ) : (
                         <div className="rounded-xl border border-gray-200 bg-white p-8 text-center">
                             <p className="text-gray-600">
-                                এই ক্যাটাগরিতে কোনো পণ্য পাওয়া যায়নি।
+                                No products found in this category.
                             </p>
                         </div>
                     )}
@@ -163,7 +165,7 @@ const data = allProducts.filter((p) => p.category === categoryId);
 
                 <Link href="/">
                     <h2 className="mb-0 mt-20 text-center text-gray-600">
-                        ← হোম পেজে ফিরে যান
+                        ← Back to Home
                     </h2>
                 </Link>
             </div>

@@ -1,4 +1,4 @@
-# 🛒 বাজার দর | BazarDor
+# 🛒 BazarDor
 
 **BazarDor** is a responsive web application that helps users explore everyday product prices in Bangladesh. Users can browse products by category, view current prices and price changes, and easily compare essential commodities through a clean and user-friendly interface.
 
@@ -63,4 +63,4 @@ Built with ❤️ using Next.js, React, and TypeScript.
 
 ---
 
-**বাজার দর — প্রতিদিনের বাজারদর জানুন সহজেই।**
+**BazarDor — Know daily market prices easily.**

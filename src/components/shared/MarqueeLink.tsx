@@ -1,6 +1,7 @@
 import MarqueeText from "react-marquee-text"
 import "react-marquee-text/dist/styles.css"
 import { getApi } from '@/lib/api';
+import { productNameEn, unitEn } from '@/lib/format';
 interface MarqueeType {
     id: number,
     slug: string,
@@ -38,8 +39,8 @@ const MarqueeLink = async () => {
                     data.map((p, index: number) => (
                         <div key={index} className="flex border gap-2 text-[1rem] pt-2 pb-2 pl-4 pr-4 border-gray-100">
                             <h4>{p.categoryIcon}</h4>
-                            <h4>{p.nameBn}</h4>
-                            <h4 className="ml-2">{p.today} টাকা / {p.unit}</h4>
+                            <h4>{productNameEn(p)}</h4>
+                            <h4 className="ml-2">{p.today} BDT / {unitEn(p.unit)}</h4>
                             <h4
                                 className={`ml-2 ${p.change.dir === "up"
                                         ? "text-red-500"
