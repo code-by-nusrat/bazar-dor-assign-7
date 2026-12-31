@@ -28,10 +28,10 @@ const CategoryCard = ({ product }: CategoryCardProps) => {
 
     const badgeColor =
         product.change.dir === 'up'
-            ? 'bg-red-100 text-red-700'
+            ? 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300'
             : product.change.dir === 'down'
-                ? 'bg-green-100 text-green-700'
-                : 'bg-gray-100 text-gray-600';
+                ? 'bg-green-100 text-green-700 dark:bg-[#16A34A]/15 dark:text-dark-green-light'
+                : 'bg-gray-100 text-gray-600 dark:bg-dark-surface-2 dark:text-dark-muted';
 
     const changeLabel =
         product.change.dir === 'up'
@@ -44,18 +44,18 @@ const CategoryCard = ({ product }: CategoryCardProps) => {
         <div>
 
             
-        <div className="w-full max-w-90.5 h-34.5 border border-gray-200 rounded-xl p-2 bg-white">
+        <div className="w-full max-w-90.5 h-34.5 border border-gray-200 rounded-xl p-2 bg-white dark:border-dark-border dark:bg-dark-surface dark:hover:bg-dark-surface-2">
             <div className="flex items-center gap-2">
-                <div className="bg-gray-200 p-2 rounded-2xl">
+                <div className="bg-gray-200 p-2 rounded-2xl dark:bg-dark-surface-2">
                     <span>{product.image}</span>
                 </div>
 
                 <div>
-                    <h4 className="font-bold text-[1rem]">
+                    <h4 className="font-bold text-[1rem] dark:text-dark-text">
                         {productNameEn(product)}
                     </h4>
 
-                    <p className="font-medium text-[14px] text-gray-600">
+                    <p className="font-medium text-[14px] text-gray-600 dark:text-dark-muted">
                         Per {unitEn(product.unit)}
                     </p>
                 </div>

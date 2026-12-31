@@ -24,10 +24,10 @@ const TopProduct = ({ topProduct }: TopProductProps) => {
 
     const changeColor =
         change.dir === 'up'
-            ? 'text-red-500'
+            ? 'text-red-500 dark:text-red-400'
             : change.dir === 'down'
-              ? 'text-green-600'
-              : 'text-gray-500';
+              ? 'text-green-600 dark:text-dark-green-light'
+              : 'text-gray-500 dark:text-dark-muted';
 
     const changeIcon =
         change.dir === 'up'
@@ -39,11 +39,11 @@ const TopProduct = ({ topProduct }: TopProductProps) => {
     return (
         <Link
             href={`/${slug}`}
-            className="block w-full min-w-0 rounded-2xl border border-gray-200 bg-white p-4 transition hover:-translate-y-1 hover:shadow-md sm:p-5 lg:p-6"
+            className="block w-full min-w-0 rounded-2xl border border-gray-200 bg-white p-4 transition hover:-translate-y-1 hover:shadow-md sm:p-5 lg:p-6 dark:border-dark-border dark:bg-dark-surface dark:hover:bg-dark-surface-2"
         >
             {/* Product information */}
             <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-2xl sm:h-14 sm:w-14">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-2xl sm:h-14 sm:w-14 dark:bg-dark-surface-2">
                     {image}
                 </div>
 
@@ -52,14 +52,14 @@ const TopProduct = ({ topProduct }: TopProductProps) => {
                         {productNameEn(topProduct)}
                     </h3>
 
-                    <p className="mt-1 text-sm font-medium text-gray-500">
+                    <p className="mt-1 text-sm font-medium text-gray-500 dark:text-dark-muted">
                         Per {unitEn(unit)}
                     </p>
                 </div>
             </div>
 
             {/* Today's price */}
-            <p className="mt-4 text-sm font-medium text-gray-600">
+            <p className="mt-4 text-sm font-medium text-gray-600 dark:text-dark-muted">
                 Today&apos;s Price
             </p>
 
@@ -73,7 +73,7 @@ const TopProduct = ({ topProduct }: TopProductProps) => {
 
                 {/* Price change */}
                 <span
-                    className={`rounded-xl bg-gray-100 px-2 py-1 text-xs font-bold sm:text-sm ${changeColor}`}
+                    className={`rounded-xl bg-gray-100 px-2 py-1 text-xs font-bold sm:text-sm dark:bg-dark-surface-2 ${changeColor}`}
                 >
                     {changeIcon} {change.pct}%
                 </span>

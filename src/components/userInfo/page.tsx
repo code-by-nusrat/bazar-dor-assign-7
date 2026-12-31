@@ -321,7 +321,7 @@ const UserInfoPage = () => {
                             type="button"
                             onClick={() => setIsOpen((prev) => !prev)}
                             aria-expanded={isOpen}
-                            className="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-gray-100"
+                            className="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-gray-100 dark:hover:bg-dark-surface-2"
                         >
                             <span className="text-sm font-semibold sm:text-base">
                                 {user.name}
@@ -337,14 +337,14 @@ const UserInfoPage = () => {
                         </button>
 
                         {isOpen && (
-                            <div className="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-gray-200 bg-white p-2 shadow-lg">
+                            <div className="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-gray-200 bg-white p-2 shadow-lg dark:border-dark-border dark:bg-dark-surface dark:text-dark-text">
                                 {/* User Information */}
-                                <div className="border-b border-gray-200 px-3 py-2">
-                                    <p className="text-sm font-semibold text-gray-900">
+                                <div className="border-b border-gray-200 px-3 py-2 dark:border-dark-border">
+                                    <p className="text-sm font-semibold text-gray-900 dark:text-dark-text">
                                         {user.name}
                                     </p>
 
-                                    <p className="break-all text-sm text-gray-500">
+                                    <p className="break-all text-sm text-gray-500 dark:text-dark-muted">
                                         {user.email}
                                     </p>
                                 </div>
@@ -353,7 +353,7 @@ const UserInfoPage = () => {
                                 <Link
                                     href="/profile"
                                     onClick={() => setIsOpen(false)}
-                                    className="mt-1 block rounded-lg px-3 py-2 text-sm hover:bg-gray-100"
+                                    className="mt-1 block rounded-lg px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-dark-surface-2"
                                 >
                                     👤 My Profile
                                 </Link>
@@ -362,7 +362,7 @@ const UserInfoPage = () => {
                                 <button
                                     type="button"
                                     onClick={handleSignOut}
-                                    className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-500 hover:bg-red-50"
+                                    className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-500 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
                                 >
                                     ↩ Sign Out
                                 </button>
@@ -372,7 +372,7 @@ const UserInfoPage = () => {
                 </div>
             ) : (
                 <div className="flex shrink-0 gap-2 sm:gap-3">
-                    <Link href="/sign-in" className="btn btn-sm sm:btn-md">
+                    <Link href="/sign-in" className="btn btn-sm sm:btn-md dark:bg-dark-surface-2 dark:text-dark-text dark:border-dark-border dark:hover:bg-[#1d354e]">
                         Sign In
                     </Link>
 

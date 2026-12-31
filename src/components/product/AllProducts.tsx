@@ -128,8 +128,8 @@ const AllProducts = async (): Promise<React.JSX.Element> => {
         <div className='w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 '>
             {/* price increase */}
             <div>
-                <h1 className='text-[1.2rem] font-bold mb-5'>
-                    <span className='text-red-600 mr-2'>▲</span> Price Increased Today
+                <h1 className='text-[1.2rem] font-bold mb-5 dark:text-dark-text'>
+                    <span className='text-red-600 dark:text-red-400 mr-2'>▲</span> Price Increased Today
                 </h1>
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 rounded-2xl gap-3'>
                     {sortHighPrice.map((topProduct: Product) => (
@@ -142,8 +142,8 @@ const AllProducts = async (): Promise<React.JSX.Element> => {
 
             {/* price decrease */}
             <div>
-                <h1 className='text-[1.2rem] font-bold mt-12 mb-5'>
-                    <span className='text-green-600'>▼</span> Price Decreased Today
+                <h1 className='text-[1.2rem] font-bold mt-12 mb-5 dark:text-dark-text'>
+                    <span className='text-green-600 dark:text-dark-green-light'>▼</span> Price Decreased Today
                 </h1>
                 <div className='grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 rounded-2xl '>
                     {sortLeastPrice.map((leastProduct: Product) => (

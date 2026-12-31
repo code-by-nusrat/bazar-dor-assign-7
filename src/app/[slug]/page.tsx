@@ -50,7 +50,7 @@ const formatNumber = (n: number) =>
 const ProductImage = ({ src, alt }: { src: string; alt: string }) => {
     const isUrl = /^(https?:)?\//.test(src);
     return (
-        <div className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-3xl sm:size-20">
+        <div className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-gray-100 dark:bg-dark-surface-2 text-3xl sm:size-20">
             {isUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -97,10 +97,10 @@ const ProductDetailsPage = async ({ params }: IProductDetailsPage) => {
 
     const trend =
         dir === 'up'
-            ? { word: 'rising', color: 'text-red-600', arrow: '▲' }
+            ? { word: 'rising', color: 'text-red-600 dark:text-red-400', arrow: '▲' }
             : dir === 'down'
-              ? { word: 'falling', color: 'text-green-600', arrow: '▼' }
-              : { word: 'unchanged', color: 'text-gray-500', arrow: '–' };
+              ? { word: 'falling', color: 'text-green-600 dark:text-dark-green-light', arrow: '▼' }
+              : { word: 'unchanged', color: 'text-gray-500 dark:text-dark-muted dark:text-dark-muted', arrow: '–' };
 
     const markets = product.markets ?? [];
 
@@ -116,9 +116,9 @@ const ProductDetailsPage = async ({ params }: IProductDetailsPage) => {
         : product.today;
 
     return (
-        <div className="mx-auto w-full max-w-7xl px-3 py-5 sm:px-5 sm:py-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl px-3 py-5 sm:px-5 sm:py-6 lg:px-8 dark:text-dark-text">
             {/* breadcrumb */}
-            <nav className="mb-5 flex flex-wrap items-center gap-2 text-xs text-gray-600">
+            <nav className="mb-5 flex flex-wrap items-center gap-2 text-xs text-gray-600 dark:text-dark-muted">
                 <Link href="/" className="hover:underline">
                     Home
                 </Link>
@@ -130,23 +130,23 @@ const ProductDetailsPage = async ({ params }: IProductDetailsPage) => {
                     {categoryName}
                 </Link>
                 <span>&gt;</span>
-                <span className="font-medium text-gray-900">
+                <span className="font-medium text-gray-900 dark:text-dark-text">
                     {name}
                 </span>
             </nav>
 
             {/* header card */}
-            <section className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <section className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white dark:border-dark-border dark:bg-dark-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                 <div className="flex items-center gap-4">
                     <ProductImage src={product.image} alt={name} />
                     <div>
                         <h1 className="text-2xl font-bold sm:text-3xl">
                             {name}
                         </h1>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-gray-500 dark:text-dark-muted">
                             Per {unit} · {categoryName}
                         </p>
-                        <p className="mt-1 text-xs text-gray-700">
+                        <p className="mt-1 text-xs text-gray-700 dark:text-dark-muted">
                             Price is{' '}
                             <b className={trend.color}>{trend.word}</b>{' '}
                             compared to yesterday
@@ -155,10 +155,10 @@ const ProductDetailsPage = async ({ params }: IProductDetailsPage) => {
                     </div>
                 </div>
 
-                <div className="rounded-2xl bg-gray-100 px-6 py-3 text-center sm:min-w-40">
-                    <p className="text-xs text-gray-500">Today&apos;s Price</p>
+                <div className="rounded-2xl bg-gray-100 dark:bg-dark-surface-2 px-6 py-3 text-center sm:min-w-40">
+                    <p className="text-xs text-gray-500 dark:text-dark-muted">Today&apos;s Price</p>
                     <p className="text-4xl font-bold">{formatNumber(product.today)}</p>
-                    <p className="text-xs text-gray-500">BDT / {unit}</p>
+                    <p className="text-xs text-gray-500 dark:text-dark-muted">BDT / {unit}</p>
                     <p className={`mt-1 text-xs font-semibold ${trend.color}`}>
                         {trend.arrow} {Math.abs(pct).toLocaleString('en-US')}%
                     </p>
@@ -166,45 +166,45 @@ const ProductDetailsPage = async ({ params }: IProductDetailsPage) => {
             </section>
 
             {/* summary + table card */}
-            <section className="mt-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6">
+            <section className="mt-5 rounded-2xl border border-gray-200 bg-white dark:border-dark-border dark:bg-dark-surface p-4 sm:p-6">
                 <h2 className="mb-4 text-lg font-bold">Price Summary</h2>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <div className="rounded-xl border border-gray-200 p-4">
-                        <p className="text-xs text-gray-500">Lowest Price</p>
-                        <p className="mt-1 text-green-600">
+                    <div className="rounded-xl border border-gray-200 p-4 dark:border-dark-border dark:bg-dark-surface-2">
+                        <p className="text-xs text-gray-500 dark:text-dark-muted">Lowest Price</p>
+                        <p className="mt-1 text-green-600 dark:text-dark-green-light">
                             <span className="text-2xl font-bold">
                                 {formatNumber(lowest)}
                             </span>{' '}
                             <span className="text-sm">BDT</span>
                         </p>
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-gray-500 dark:text-dark-muted">
                             Lowest-priced market
                         </p>
                     </div>
 
-                    <div className="rounded-xl border border-gray-200 p-4">
-                        <p className="text-xs text-gray-500">Highest Price</p>
-                        <p className="mt-1 text-red-600">
+                    <div className="rounded-xl border border-gray-200 p-4 dark:border-dark-border dark:bg-dark-surface-2">
+                        <p className="text-xs text-gray-500 dark:text-dark-muted">Highest Price</p>
+                        <p className="mt-1 text-red-600 dark:text-red-400">
                             <span className="text-2xl font-bold">
                                 {formatNumber(highest)}
                             </span>{' '}
                             <span className="text-sm">BDT</span>
                         </p>
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-gray-500 dark:text-dark-muted">
                             Highest-priced market
                         </p>
                     </div>
 
-                    <div className="rounded-xl border border-gray-200 p-4">
-                        <p className="text-xs text-gray-500">Average Price</p>
-                        <p className="mt-1 text-green-600">
+                    <div className="rounded-xl border border-gray-200 p-4 dark:border-dark-border dark:bg-dark-surface-2">
+                        <p className="text-xs text-gray-500 dark:text-dark-muted">Average Price</p>
+                        <p className="mt-1 text-green-600 dark:text-dark-green-light">
                             <span className="text-2xl font-bold">
                                 {formatNumber(product.today)}
                             </span>{' '}
                             <span className="text-sm">BDT</span>
                         </p>
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-gray-500 dark:text-dark-muted">
                             Per {unit}
                         </p>
                     </div>
@@ -215,10 +215,10 @@ const ProductDetailsPage = async ({ params }: IProductDetailsPage) => {
                 </h2>
 
                 {rows.length > 0 ? (
-                    <div className="overflow-x-auto rounded-xl border border-gray-200">
+                    <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-dark-border">
                         <table className="w-full min-w-160 text-sm">
                             <thead>
-                                <tr className="text-xs text-gray-500">
+                                <tr className="text-xs text-gray-500 dark:text-dark-muted">
                                     <th className="px-4 py-3 text-left font-normal">
                                         Market
                                     </th>
@@ -240,18 +240,18 @@ const ProductDetailsPage = async ({ params }: IProductDetailsPage) => {
                                 {rows.map((row) => (
                                     <tr
                                         key={`${row.market}-${row.division}`}
-                                        className="border-t border-gray-200 odd:bg-gray-50"
+                                        className="border-t border-gray-200 odd:bg-gray-50 dark:border-dark-border dark:odd:bg-dark-surface-2 dark:hover:bg-dark-surface-2"
                                     >
                                         <td className="px-4 py-3 font-semibold">
                                             {marketEn(row.market)}
                                         </td>
-                                        <td className="px-4 py-3 text-gray-700">
+                                        <td className="px-4 py-3 text-gray-700 dark:text-dark-muted">
                                             {divisionEn(row.division)}
                                         </td>
-                                        <td className="px-4 py-3 text-right text-gray-600">
+                                        <td className="px-4 py-3 text-right text-gray-600 dark:text-dark-muted">
                                             {formatNumber(row.min)} BDT
                                         </td>
-                                        <td className="px-4 py-3 text-right text-gray-600">
+                                        <td className="px-4 py-3 text-right text-gray-600 dark:text-dark-muted">
                                             {formatNumber(row.max)} BDT
                                         </td>
                                         <td className="px-4 py-3 text-right font-bold">
@@ -263,7 +263,7 @@ const ProductDetailsPage = async ({ params }: IProductDetailsPage) => {
                         </table>
                     </div>
                 ) : (
-                    <p className="rounded-xl border border-gray-200 p-4 text-center text-sm text-gray-500">
+                    <p className="rounded-xl border border-gray-200 p-4 text-center text-sm text-gray-500 dark:text-dark-muted">
                         Market-wise prices are not available for this product.
                     </p>
                 )}

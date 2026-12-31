@@ -37,16 +37,16 @@ const MarqueeLink = async () => {
             <div className="flex">
                 {
                     data.map((p, index: number) => (
-                        <div key={index} className="flex border gap-2 text-[1rem] pt-2 pb-2 pl-4 pr-4 border-gray-100">
+                        <div key={index} className="flex border gap-2 text-[1rem] pt-2 pb-2 pl-4 pr-4 border-gray-100 dark:border-dark-border dark:text-dark-text">
                             <h4>{p.categoryIcon}</h4>
                             <h4>{productNameEn(p)}</h4>
                             <h4 className="ml-2">{p.today} BDT / {unitEn(p.unit)}</h4>
                             <h4
                                 className={`ml-2 ${p.change.dir === "up"
-                                        ? "text-red-500"
+                                        ? "text-red-500 dark:text-red-400"
                                         : p.change.dir === "down"
-                                            ? "text-green-500"
-                                            : "text-gray-500"
+                                            ? "text-green-500 dark:text-dark-green-light"
+                                            : "text-gray-500 dark:text-dark-muted"
                                     }`}
                             >
                                 {p.change.dir === "down"

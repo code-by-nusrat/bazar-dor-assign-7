@@ -24,10 +24,10 @@ const LeastProduct = ({ leastProduct }: LeastProductProps) => {
 
     const changeColor =
         change.dir === 'up'
-            ? 'text-red-500'
+            ? 'text-red-500 dark:text-red-400'
             : change.dir === 'down'
-              ? 'text-green-600'
-              : 'text-gray-500';
+              ? 'text-green-600 dark:text-dark-green-light'
+              : 'text-gray-500 dark:text-dark-muted';
 
     const changeIcon =
         change.dir === 'up'
@@ -39,11 +39,11 @@ const LeastProduct = ({ leastProduct }: LeastProductProps) => {
     return (
         <Link
             href={`/${slug}`}
-            className="block rounded-2xl border border-gray-200 bg-white p-5 transition hover:shadow-md"
+            className="block rounded-2xl border border-gray-200 bg-white p-5 transition hover:shadow-md dark:border-dark-border dark:bg-dark-surface dark:hover:bg-dark-surface-2"
         >
             {/* Product information */}
             <div className="flex items-center gap-3">
-                <div className="rounded-2xl bg-gray-100 p-3">
+                <div className="rounded-2xl bg-gray-100 p-3 dark:bg-dark-surface-2">
                     <span>{image}</span>
                 </div>
 
@@ -52,7 +52,7 @@ const LeastProduct = ({ leastProduct }: LeastProductProps) => {
                         {productNameEn(leastProduct)}
                     </h3>
 
-                    <p className="text-sm font-medium text-gray-600">
+                    <p className="text-sm font-medium text-gray-600 dark:text-dark-muted">
                         Per {unitEn(unit)}
                     </p>
                 </div>
@@ -73,7 +73,7 @@ const LeastProduct = ({ leastProduct }: LeastProductProps) => {
 
                 {/* Price change */}
                 <span
-                    className={`rounded-xl bg-gray-100 px-3 py-1 text-sm font-bold ${changeColor}`}
+                    className={`rounded-xl bg-gray-100 px-3 py-1 text-sm font-bold dark:bg-dark-surface-2 ${changeColor}`}
                 >
                     {changeIcon} {change.pct}%
                 </span>

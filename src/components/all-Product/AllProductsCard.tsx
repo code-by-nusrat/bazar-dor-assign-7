@@ -30,11 +30,11 @@ const AllProductCard = ({
             id="all-products"
             className="mx-auto w-full max-w-7xl scroll-mt-6 px-3 sm:px-5 lg:px-8"
         >
-            <h1 className="mt-12 mb-3 text-xl font-bold">
+            <h1 className="mt-12 mb-3 text-xl font-bold dark:text-dark-text">
                 All Products
             </h1>
 
-            <p className="mb-4 font-medium text-gray-600">
+            <p className="mb-4 font-medium text-gray-600 dark:text-dark-muted">
                 Showing {productsData.length} products
             </p>
 
@@ -43,11 +43,11 @@ const AllProductCard = ({
                     <Link
                         key={product.slug}
                         href={`/${product.slug}`}
-                        className="block min-w-0 rounded-2xl border border-gray-200 bg-white p-4 transition hover:shadow-md sm:p-5"
+                        className="block min-w-0 rounded-2xl border border-gray-200 bg-white p-4 transition hover:shadow-md sm:p-5 dark:border-dark-border dark:bg-dark-surface dark:hover:bg-dark-surface-2"
                     >
                         {/* Product information */}
                         <div className="flex items-center gap-3">
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-2xl">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-2xl dark:bg-dark-surface-2">
                                 {product.image}
                             </div>
 
@@ -56,7 +56,7 @@ const AllProductCard = ({
                                     {productNameEn(product)}
                                 </h3>
 
-                                <p className="text-sm font-medium text-gray-600">
+                                <p className="text-sm font-medium text-gray-600 dark:text-dark-muted">
                                     Per {unitEn(product.unit)}
                                 </p>
                             </div>
@@ -77,12 +77,12 @@ const AllProductCard = ({
 
                             {/* Price change */}
                             <span
-                                className={`rounded-xl bg-gray-100 px-3 py-1 text-sm font-bold ${
+                                className={`rounded-xl bg-gray-100 px-3 py-1 text-sm font-bold dark:bg-dark-surface-2 ${
                                     product.change.dir === 'up'
-                                        ? 'text-red-500'
+                                        ? 'text-red-500 dark:text-red-400'
                                         : product.change.dir === 'down'
-                                          ? 'text-green-600'
-                                          : 'text-gray-500'
+                                          ? 'text-green-600 dark:text-dark-green-light'
+                                          : 'text-gray-500 dark:text-dark-muted'
                                 }`}
                             >
                                 {product.change.dir === 'up'

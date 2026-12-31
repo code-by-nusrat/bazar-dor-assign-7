@@ -1,17 +1,118 @@
 @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
-@plugin "daisyui";
-@import "@heroui/styles"; 
+@import "@heroui/styles";
 
-*{
+/* Omit --prefersdark so OS dark mode never overrides the class-based light theme */
+@plugin "daisyui" {
+  themes: light --default, dark;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Shared dark palette tokens -> bg-dark-surface, text-dark-muted, border-dark-border, etc. */
+@theme {
+  --color-dark-bg: #07111F;
+  --color-dark-surface: #102235;
+  --color-dark-surface-2: #162B40;
+  --color-dark-text: #F8FAFC;
+  --color-dark-muted: #B8C7D9;
+  --color-dark-border: #263B50;
+  --color-dark-green: #16A34A;
+  --color-dark-green-light: #4ADE80;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Unlayered .dark overrides win over layered daisyUI & HeroUI theme variables */
+.dark {
+  color-scheme: dark;
+
+  /* daisyUI semantic variables */
+  --color-base-100: #102235;
+  --color-base-200: #07111F;
+  --color-base-300: #162B40;
+  --color-base-content: #F8FAFC;
+  --color-primary: #16A34A;
+  --color-primary-content: #FFFFFF;
+  --color-neutral: #162B40;
+  --color-neutral-content: #F8FAFC;
+
+  /* HeroUI semantic variables */
+  --background: #07111F;
+  --foreground: #F8FAFC;
+  --surface: #102235;
+  --surface-foreground: #F8FAFC;
+  --surface-secondary: #162B40;
+  --surface-secondary-foreground: #F8FAFC;
+  --surface-tertiary: #162B40;
+  --surface-tertiary-foreground: #F8FAFC;
+  --overlay: #102235;
+  --overlay-foreground: #F8FAFC;
+  --muted: #B8C7D9;
+  --default: #162B40;
+  --default-foreground: #F8FAFC;
+  --accent: #16A34A;
+  --accent-foreground: #FFFFFF;
+  --accent-hover: #15803D;
+  --accent-soft: rgba(22, 163, 74, 0.15);
+  --accent-soft-foreground: #4ADE80;
+  --accent-soft-hover: rgba(22, 163, 74, 0.22);
+  --border: #263B50;
+  --separator: #263B50;
+  --focus: #16A34A;
+  --link: #4ADE80;
+  --field-background: #162B40;
+  --field-foreground: #F8FAFC;
+  --field-placeholder: #B8C7D9;
+  --field-focus: #162B40;
+  --field-hover: #1B334D;
+  --field-border: #263B50;
+  --field-border-width: 1px;
+  --field-border-hover: #16A34A;
+  --field-border-focus: #16A34A;
+  --surface-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --field-shadow: 0 0 0 0 transparent;
+}
+
+html.dark {
+  background-color: #07111F;
+}
+
+* {
   font-family: "Hind Siliguri", sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.dark body {
+  background-color: #07111F;
+  color: #F8FAFC;
+}
+
+.dark .field-error {
+  color: #fca5a5;
+}
+
+.dark .Toastify__toast {
+  background-color: #102235;
+  color: #F8FAFC;
+  border: 1px solid #263B50;
+}
+
+.dark .Toastify__close-button {
+  color: #B8C7D9;
 }
 
 .product-card {
     display: block;
     width: 100%;
     min-width: 0;
-  
+
     border: 1px solid #e5e7eb;
     border-radius: 16px;
     background-color: #ffffff;
@@ -45,9 +146,30 @@
     outline-offset: 3px;
 }
 
+.dark .product-card {
+    border-color: #263B50;
+    background-color: #102235;
+    color: #F8FAFC;
+}
+
+.dark .product-card:hover {
+    background-color: #162B40;
+    border-color: #16A34A;
+    box-shadow: 0 6px 18px rgb(22 163 74 / 18%);
+}
+
+.dark .product-card:active {
+    background-color: #162B40;
+    border-color: #4ADE80;
+}
+
+.dark .product-card:focus-visible {
+    outline-color: #16A34A;
+}
+
 /* Small screens */
 @media (max-width: 640px) {
-    .product-card {      
+    .product-card {
         border-radius: 14px;
     }
 }

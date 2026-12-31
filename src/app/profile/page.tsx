@@ -70,7 +70,7 @@ const ProfilePage = () => {
         return (
             <div className="mx-auto max-w-3xl px-4 py-10 text-center">
                 <h2 className="text-xl font-bold">My Profile</h2>
-                <p className="mt-2 text-gray-500">
+                <p className="mt-2 text-gray-500 dark:text-dark-muted">
                     Please sign in first to view your profile.
                 </p>
             </div>
@@ -79,22 +79,22 @@ const ProfilePage = () => {
 
     return (
         <div>
-            <main className="min-h-screen bg-[#f1f5f0] px-4 py-8 sm:px-6 sm:py-12">
+            <main className="min-h-screen bg-[#f1f5f0] px-4 py-8 sm:px-6 sm:py-12 dark:bg-dark-bg">
                 <div className="mx-auto w-full max-w-3xl space-y-5">
                     {/* Page heading */}
                     <div>
-                        <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+                        <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl dark:text-dark-text">
                             My Profile
                         </h1>
-                        <p className="mt-1 text-sm text-gray-500">
+                        <p className="mt-1 text-sm text-gray-500 dark:text-dark-muted">
                             View your account information here.
                         </p>
                     </div>
 
                     {/* Top card: avatar, name, email, sign out */}
-                    <section className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                    <section className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white dark:border-dark-border dark:bg-dark-surface p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
                         <div className="flex items-center gap-4">
-                            <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gray-100 text-xl font-bold text-gray-600">
+                            <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gray-100 text-xl font-bold text-gray-600 dark:bg-dark-surface-2 dark:text-dark-text">
                                 {user.image ? (
                                     <Image
                                         src={user.image}
@@ -109,10 +109,10 @@ const ProfilePage = () => {
                             </div>
 
                             <div className="min-w-0">
-                                <h2 className="truncate text-lg font-semibold text-gray-800">
+                                <h2 className="truncate text-lg font-semibold text-gray-800 dark:text-dark-text">
                                     {user.name || 'Name not available'}
                                 </h2>
-                                <p className="truncate text-sm text-gray-500">
+                                <p className="truncate text-sm text-gray-500 dark:text-dark-muted">
                                     {user.email}
                                 </p>
                             </div>
@@ -121,7 +121,7 @@ const ProfilePage = () => {
                         <button
                             type="button"
                             onClick={handleSignOut}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500 px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500 px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -141,8 +141,8 @@ const ProfilePage = () => {
                     </section>
 
                     {/* Info / update form card */}
-                    <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-                        <h3 className="mb-5 text-base font-semibold text-gray-800">
+                    <section className="rounded-2xl border border-gray-200 bg-white dark:border-dark-border dark:bg-dark-surface p-5 shadow-sm sm:p-6">
+                        <h3 className="mb-5 text-base font-semibold text-gray-800 dark:text-dark-text">
                             Information
                         </h3>
 
@@ -150,7 +150,7 @@ const ProfilePage = () => {
                             <div>
                                 <label
                                     htmlFor="name"
-                                    className="mb-1.5 block text-sm font-medium text-gray-700"
+                                    className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-dark-text"
                                 >
                                     Name
                                 </label>
@@ -160,7 +160,7 @@ const ProfilePage = () => {
                                     value={name ?? user.name ?? ''}
                                     onChange={(e) => setName(e.target.value)}
                                     placeholder="Enter your name"
-                                    className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm outline-none transition focus:border-[#05893E] focus:bg-white focus:ring-2 focus:ring-[#05893E]/20"
+                                    className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm outline-none transition focus:border-[#05893E] focus:bg-white focus:ring-2 focus:ring-[#05893E]/20 dark:border-dark-border dark:bg-dark-surface-2 dark:text-dark-text dark:placeholder:text-dark-muted dark:focus:border-[#16A34A] dark:focus:bg-dark-surface-2 dark:focus:ring-[#16A34A]/30"
                                 />
                             </div>
 
@@ -168,8 +168,8 @@ const ProfilePage = () => {
                                 <p
                                     className={`text-sm ${
                                         message.type === 'success'
-                                            ? 'text-green-700'
-                                            : 'text-red-600'
+                                            ? 'text-green-700 dark:text-dark-green-light'
+                                            : 'text-red-600 dark:text-red-400'
                                     }`}
                                 >
                                     {message.text}

@@ -24,7 +24,7 @@ const Navlinks = async () => {
         <div className="w-full mt-4 sm:mt-10">
 
             {/* Top Full Width Divider */}
-            <div className="border-t border-gray-200 w-full" />
+            <div className="border-t border-gray-200 dark:border-dark-border w-full" />
 
             {/* Navlinks Container */}
             <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -43,13 +43,13 @@ const Navlinks = async () => {
             </div>
 
             {/* Bottom Full Width Divider */}
-            <div className="border-b border-gray-200 w-full" />
+            <div className="border-b border-gray-200 dark:border-dark-border w-full" />
 
             {/* marquee */}
             <div>
                 <MarqueeLink></MarqueeLink>
             </div>
-            <div className="border-b border-gray-200 w-full " />
+            <div className="border-b border-gray-200 dark:border-dark-border w-full " />
         </div>
     );
 };

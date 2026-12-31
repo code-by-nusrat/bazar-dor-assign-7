@@ -87,13 +87,13 @@ const data = allProducts.filter((p) => p.category === categoryId);
     const count = dataLength.toLocaleString('en-US');
 
     return (
-        <main className="min-h-screen bg-base-200">
+        <main className="min-h-screen bg-base-200 dark:bg-dark-bg dark:text-dark-text">
             <div>
                 <div className="mx-auto w-full max-w-7xl px-3 py-5 sm:px-5 sm:py-6 lg:px-8">
                     {/* Category header */}
-                    <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 md:p-6">
+                    <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 md:p-6 dark:border-dark-border dark:bg-dark-surface">
                         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-                            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-2xl sm:size-14 sm:text-3xl">
+                            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-2xl sm:size-14 sm:text-3xl dark:bg-dark-surface-2">
                                 {firstDataImage}
                             </div>
 
@@ -102,7 +102,7 @@ const data = allProducts.filter((p) => p.category === categoryId);
                                     {categoryName}
                                 </h1>
 
-                                <p className="mt-1 text-xs text-gray-600 sm:text-sm">
+                                <p className="mt-1 text-xs text-gray-600 dark:text-dark-muted sm:text-sm">
                                     Today&apos;s prices and changes for {count} products
                                 </p>
                             </div>
@@ -110,11 +110,11 @@ const data = allProducts.filter((p) => p.category === categoryId);
                     </section>
 
                     {/* Sorting section */}
-                    <section className="mt-4 rounded-2xl border border-gray-200 bg-white p-3 sm:mt-5 sm:p-4">
+                    <section className="mt-4 rounded-2xl border border-gray-200 bg-white p-3 sm:mt-5 sm:p-4 dark:border-dark-border dark:bg-dark-surface">
                         <form className="flex flex-wrap items-center justify-end gap-3">
                             <label
                                 htmlFor="sort-products"
-                                className="shrink-0 text-sm text-gray-500"
+                                className="shrink-0 text-sm text-gray-500 dark:text-dark-muted"
                             >
                                 Sort by
                             </label>
@@ -123,12 +123,12 @@ const data = allProducts.filter((p) => p.category === categoryId);
                                 id="sort-products"
                                 name="sort"
                                 defaultValue={sortKey}
-                                className="select select-bordered w-36 max-w-full sm:select-md sm:w-44"
+                                className="select select-bordered w-36 max-w-full sm:select-md sm:w-44 dark:bg-dark-surface-2 dark:text-dark-text dark:border-dark-border"
                             >
-                                <option value="default">Default</option>
-                                <option value="price-low">Low Price</option>
-                                <option value="price-high">High Price</option>
-                                <option value="name">By Name</option>
+                                <option value="default" className="dark:bg-dark-surface dark:text-dark-text">Default</option>
+                                <option value="price-low" className="dark:bg-dark-surface dark:text-dark-text">Low Price</option>
+                                <option value="price-high" className="dark:bg-dark-surface dark:text-dark-text">High Price</option>
+                                <option value="name" className="dark:bg-dark-surface dark:text-dark-text">By Name</option>
                             </select>
 
                             <button
@@ -142,7 +142,7 @@ const data = allProducts.filter((p) => p.category === categoryId);
 
                     {/* Product count */}
                     <div className="py-4">
-                        <p className="text-sm font-medium text-gray-600 sm:text-base">
+                        <p className="text-sm font-medium text-gray-600 dark:text-dark-muted sm:text-base">
                             Showing {count} products
                         </p>
                     </div>
@@ -155,8 +155,8 @@ const data = allProducts.filter((p) => p.category === categoryId);
                             ))}
                         </div>
                     ) : (
-                        <div className="rounded-xl border border-gray-200 bg-white p-8 text-center">
-                            <p className="text-gray-600">
+                        <div className="rounded-xl border border-gray-200 bg-white p-8 text-center dark:border-dark-border dark:bg-dark-surface">
+                            <p className="text-gray-600 dark:text-dark-muted">
                                 No products found in this category.
                             </p>
                         </div>
@@ -164,7 +164,7 @@ const data = allProducts.filter((p) => p.category === categoryId);
                 </div>
 
                 <Link href="/">
-                    <h2 className="mb-0 mt-20 text-center text-gray-600">
+                    <h2 className="mb-0 mt-20 text-center text-gray-600 dark:text-dark-muted">
                         ← Back to Home
                     </h2>
                 </Link>
